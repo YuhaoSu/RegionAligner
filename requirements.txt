@@ -1,0 +1,26 @@
+# Core training / evaluation dependencies.
+# The versions below are the ones the paper's experiments were run with
+# (Python 3.7, CUDA 11.7). Anything marked "unpinned" was not recorded in the
+# original environment; any recent version should work.
+
+torch==1.13.1
+torchvision==0.14.1
+timm==0.6.12
+Pillow==9.4.0
+tqdm==4.66.5
+tensorboardX==2.6.2.2
+
+# unpinned
+numpy
+opencv-python          # cv2, used by contour_acc.py
+scikit-image           # skimage.morphology.disk, used by contour_acc.py
+
+# --------------------------------------------------------------------------- #
+# Preprocessing only (preprocess/). Not needed for training or evaluation once
+# the caches exist, and best installed in a SEPARATE environment: the VLM and
+# detector need a much newer transformers/torch than the segmentation model.
+# --------------------------------------------------------------------------- #
+# transformers        # GroundingDINO (IDEA-Research/grounding-dino-base), unpinned
+# spacy               # noun-phrase extraction, unpinned
+#                     # also: python -m spacy download en_core_web_sm
+# LLaVA-NeXT          # install from https://github.com/LLaVA-VL/LLaVA-NeXT
